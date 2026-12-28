@@ -1,0 +1,23 @@
+---
+import '../styles/wifi-project.css';
+const { sections } = Astro.props;
+---
+<div class="wifi-project" data-wifi-project>
+  {sections.map(({ Content }) => <Content />)}
+  <dialog aria-label="Nagyított projektábra">
+    <div class="toolbar">
+      <span class="dialog-title"></span>
+      <form method="dialog"><button autofocus>Bezárás ×</button></form>
+    </div>
+    <div class="viewport"><img alt="" /></div>
+    <div class="dialog-controls">
+      <button data-dialog-prev aria-label="Előző nagyított kép">←</button>
+      <span>A képre kattintva tovább nagyítható.</span>
+      <button data-dialog-next aria-label="Következő nagyított kép">→</button>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  import '../scripts/wifi-gallery.js';
+</script>

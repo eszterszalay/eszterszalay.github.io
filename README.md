@@ -33,6 +33,16 @@ Az [Orleans-projekt előnézete](http://127.0.0.1:4322/projektek/mobilhalozati-e
 
 ## Új projekt technikai beállítása
 
+### A Wi-Fi-projekt frissítése
+
+A Wi-Fi-projekt a `/projektek/wifi-halozat-optimalizalasa/` címen érhető el. A kezdőlapi kártyáját a `src/content/projects/wifi-halozat-optimalizalasa.md` határozza meg. A kiemelt, ikonos alkalmazások a `software`, a kevésbé hangsúlyos eszközök a `secondarySoftware` listában szerepelnek.
+
+A jóváhagyott szövegek és összehasonlító galériák a `src/content/document-sections/wifi-halozat-optimalizalasa/` nyolc Markdown-fájljában vannak. Az oldalra szánt ábrák a `public/media/wifi-halozat-optimalizalasa/` mappában találhatók. A páros hőtérképek, a sebességmérések és a diagnosztikai galéria elrendezését a `WifiProject.astro`, a hozzá tartozó CSS és a `src/scripts/wifi-gallery.js` kezeli, a többi projekt megjelenésétől elkülönítve.
+
+A Wordből átvett képek és a mérési adatokból készített diagramok a jóváhagyott előnézetet követik. Frissítéskor a forrásokat továbbra is a `forrasanyagok/Wi-Fi-halozat_optimalizalas/` mappába tedd, és jelezd, melyik részt módosítottad. A build kizárólag az átvett Markdown-tartalmat és a publikálásra kiválasztott ábrákat használja, a privát Word- és Excel-fájlokra nincs szüksége.
+
+### Új projekt létrehozása
+
 1. Hozz létre egy fájlt a `src/content/projects/` mappában, például `uj-projekt.md` néven. Használj kisbetűs, ékezet nélküli, kötőjeles nevet. Ez adja a `/projektek/uj-projekt/` címet és a képmappa nevét.
 2. A fájl tetejére másold be az alábbi mintát, és cseréld ki a példaértékeket. Az `order` adja a főoldali sorrendet. A `motif` értéke `fiber`, `map` vagy `plan` lehet. A kártya és a projektoldal automatikusan elkészül. A `summary` a részletes oldal bevezetője és keresőleírása.
 3. Hozd létre a `public/media/uj-projekt/` mappát, és ide másold a jóváhagyott képeket, térképeket és diagramokat. A `cover.src`, `image.preview` és `image.full` mezőkbe elég a fájlnevet vagy a projekten belüli almappát és fájlnevet írni. A már meglévő `/media/…` hivatkozások továbbra is használhatók.

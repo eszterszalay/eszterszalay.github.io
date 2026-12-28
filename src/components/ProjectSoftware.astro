@@ -3,13 +3,16 @@ interface Props {
   software: (keyof typeof tools)[];
   showLabel?: boolean;
   excelLabel?: string;
+  secondarySoftware?: string[];
 }
-const { software, showLabel = false, excelLabel = 'Excel' } = Astro.props;
+const { software, showLabel = false, excelLabel = 'Excel', secondarySoftware = [] } = Astro.props;
 const tools = {
   'arcgis-pro': { name: 'ArcGIS Pro', image: 'ArcGIS_Pro_ikon.png' },
   excel: { name: 'Excel', image: 'excel_ikon.png' },
   autocad: { name: 'AutoCAD', image: 'autodesk-autocad.png' },
   qgis: { name: 'QGIS', image: 'Qgis-icon.png' },
+  ondalux: { name: 'Ondalux', image: 'ondalux-transparent.png' },
+  wifiinfoview: { name: 'WifiInfoView', image: 'wifiinfoview-transparent.png' },
 };
 ---
 {software.length > 0 && (
@@ -22,6 +25,7 @@ const tools = {
           <span>{id === 'excel' ? excelLabel : tools[id].name}</span>
         </li>
       ))}
+      {secondarySoftware.map((name) => <li class="software-secondary">{name}</li>)}
     </ul>
   </div>
 )}
