@@ -122,8 +122,10 @@ section[id] { scroll-margin-top: 1.25rem; }
 .project-cover.project-cover-zoom img { object-position: center top; transform: scale(var(--cover-zoom)); transform-origin: center top; }
 .project-card a.project-cover:focus-visible { outline-offset: -4px; }
 @media (hover: hover) {
+  .project-card:has(> a.project-cover:hover) { border-color: var(--teal); }
   .project-card a.project-cover:hover img { filter: brightness(1.08); }
 }
+.project-card:has(> a.project-cover:focus-visible) { border-color: var(--teal); }
 @media (prefers-reduced-motion: no-preference) {
   .project-card a.project-cover img { transition: filter 160ms ease; }
 }
