@@ -12,4 +12,5 @@ cover:
   src: heatmap-word-11.png
   alt: A HALNy 5 GHz-es hálózatának földszinti jelerősség-hőtérképe K1 állapotban.
   cardOnly: true
+  fit: contain
 ---

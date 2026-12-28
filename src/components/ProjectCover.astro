@@ -4,7 +4,7 @@ import { projectMediaUrl } from '../lib/project-media';
 interface Props {
   projectId: string;
   motif: 'fiber' | 'map' | 'plan';
-  cover?: { src: string; alt: string };
+  cover?: { src: string; alt: string; fit?: 'cover' | 'contain' };
   link?: { href: string; label: string };
   showPlaceholderLabel?: boolean;
 }
@@ -12,7 +12,7 @@ const { projectId, motif, cover, link, showPlaceholderLabel = true } = Astro.pro
 const CoverElement = link ? 'a' : 'div';
 const label = { fiber: 'Mérési fotó helye', map: 'Térképexport helye', plan: 'Tervrajz helye' }[motif];
 ---
-<CoverElement class:list={['project-cover', motif]} href={link?.href} aria-label={link?.label}>
+<CoverElement class:list={['project-cover', motif, { 'project-cover-contain': cover?.fit === 'contain' }]} href={link?.href} aria-label={link?.label}>
   {cover ? <img src={projectMediaUrl(projectId, cover.src)} alt={cover.alt} loading="lazy" decoding="async" /> : (
     <>
       <div class="cover-art" aria-hidden="true">
