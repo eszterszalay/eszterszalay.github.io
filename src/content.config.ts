@@ -18,7 +18,7 @@ const projects = defineCollection({
     contentLayout: z.enum(['standard', 'wifi']).default('standard'),
     order: z.number().int(),
     motif: z.enum(['fiber', 'map', 'plan']),
-    cover: z.object({ src: z.string(), alt: z.string(), cardOnly: z.boolean().optional(), fit: z.enum(['cover', 'contain']).optional() }).optional(),
+    cover: z.object({ src: z.string(), alt: z.string(), cardOnly: z.boolean().optional(), fit: z.enum(['cover', 'contain']).optional(), zoom: z.number().min(1).max(2).optional() }).optional(),
     galleries: z.array(z.object({
       title: z.string(),
       section: z.string().optional(),

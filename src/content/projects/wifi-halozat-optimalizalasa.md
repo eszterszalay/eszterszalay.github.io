@@ -13,4 +13,5 @@ cover:
   alt: A HALNy 5 GHz-es hálózatának földszinti jelerősség-hőtérképe K1 állapotban.
   cardOnly: true
   fit: contain
+  zoom: 1.075
 ---
