@@ -96,6 +96,8 @@ const home = import.meta.env.BASE_URL;
 </Base>
 
 <script>
+  import { initHeroWave } from '../scripts/hero-wave.js';
+
   const certificateDialog = document.querySelector<HTMLDialogElement>('.training-dialog');
   const certificateImage = certificateDialog?.querySelector('img');
   if (certificateDialog && certificateImage) {
@@ -133,5 +135,6 @@ const home = import.meta.env.BASE_URL;
     observer.observe(copy);
     observer.observe(actions);
     alignWave();
+    initHeroWave(hero);
   }
 </script>

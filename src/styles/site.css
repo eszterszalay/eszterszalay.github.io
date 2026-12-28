@@ -51,6 +51,16 @@ section[id] { scroll-margin-top: 1.25rem; }
   mask-image: linear-gradient(to bottom, transparent, black 24%, black 86%, transparent);
   pointer-events: none;
 }
+.hero .hero-wave-canvas {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(to bottom, transparent, black 24%, black 86%, transparent);
+}
+.hero.hero-wave-active::before { opacity: 0; }
+.hero.hero-wave-active .hero-layout { z-index: 1; }
 @media (width > 610px) {
   .hero::before { background-position: center calc(100% + var(--hero-wave-offset, 1rem)); }
 }
