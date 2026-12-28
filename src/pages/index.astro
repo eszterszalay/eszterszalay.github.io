@@ -40,7 +40,6 @@ const home = import.meta.env.BASE_URL;
             <h3>{data.inProgress ? data.title : <a href={`${home}projektek/${id}/`}>{data.title}</a>}</h3>
             {data.technologies.length > 0 && <ul class="tags">{data.technologies.map((technology) => <li>{technology}</li>)}</ul>}
             <ProjectSoftware software={data.software} />
-            {!data.inProgress && <a class="text-link" href={`${home}projektek/${id}/`} aria-label={`${data.title} – projekt részletei`}>Projekt részletei <span aria-hidden="true">↗</span></a>}
           </div>
           {data.inProgress && <span class="project-card-ribbon">{data.status}</span>}
         </article>
